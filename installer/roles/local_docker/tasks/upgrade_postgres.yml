@@ -37,7 +37,7 @@
   when: upgrade_postgres | bool
 
 - name: Stop AWX before upgrading postgres
-  docker_compose:
+  community.docker.docker_compose_v2:
     project_src: "{{ docker_compose_dir }}"
     stopped: true
   when: upgrade_postgres | bool
